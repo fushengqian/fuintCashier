@@ -71,6 +71,12 @@
           <el-option v-for="item in orderModeList" :key="item.key+''" :label="item.name" :value="item.key+''"/>
         </el-select>
       </el-form-item>
+      <el-form-item label="关联员工" prop="staffId">
+        <el-select v-model="queryParams.staffId" placeholder="请选择关联员工" clearable filterable>
+          <el-option v-for="item in staffList" :key="item.id" :label="item.realName" :value="item.id" />
+        </el-select>
+      </el-form-item>
+
       <el-form-item>
         <el-button type="primary" class="main-button-middle" icon="el-icon-search" @click="handleQuery">查询</el-button>
         <el-button icon="el-icon-refresh" class="main-button-middle main-button-reset" @click="resetQuery">重置</el-button>
@@ -411,6 +417,8 @@ export default {
       list: [],
       // 店铺列表
       storeList: [],
+      // 员工列表
+      staffList: [],
       // 所属店铺
       storeIds: [],
       // 订单类型
@@ -454,7 +462,8 @@ export default {
         payStatus: '',
         orderMode: '',
         orderSn: '',
-        storeIds: ''
+        storeIds: '',
+        staffId: '',
       },
       // 表单校验
       rules: {
@@ -502,6 +511,7 @@ export default {
             this.orderModeList = response.data.orderModeList;
             this.payTypeList = response.data.payTypeList;
             this.storeList = response.data.storeList;
+            this.staffList = response.data.staffList;
             this.loading = false;
           }
       ).catch(() => {
@@ -521,6 +531,7 @@ export default {
       this.queryParams.orderMode = '';
       this.queryParams.orderSn = '';
       this.queryParams.storeIds = '';
+      this.queryParams.staffId = '';
       this.storeIds = [];
       this.resetForm("queryForm");
       this.$refs.tables.sort(this.defaultSort.prop, this.defaultSort.order)
@@ -840,7 +851,7 @@ export default {
       position: fixed;
       bottom: 10px;
       height: 50px;
-      min-width: 730px;
+      min-width: 800px;
       line-height: 50px;
       right: 150px;
       margin-top: 10px;

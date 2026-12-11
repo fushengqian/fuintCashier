@@ -1,10 +1,6 @@
 <!--  -->
 <template>
   <div class="window-title" v-if="!IsUseSysTitle&&!IsWeb">
-    <!-- 软件logo预留位置 -->
-    <div style="-webkit-app-region: drag;" class="logo" v-if="isNotMac">
-      <svg-icon icon-class="electron-logo"></svg-icon>
-    </div>
     <!-- 菜单栏位置 -->
     <div></div>
     <!-- 中间标题位置 -->
@@ -77,9 +73,6 @@ export default {
   z-index: 99999;
   .title {
     text-align: center;
-  }
-  .logo {
-    margin-left: 20px;
   }
   .controls-container {
     display: flex;

@@ -12,7 +12,7 @@ import Pagination from "@/components/Pagination";
 // 打印插件
 import Print from 'vue-print-nb'
 // 引用element
-import ElementUI from 'element-ui'
+import ElementUI, { Dialog } from 'element-ui'
 import { getName, resetForm, addDateRange, parseTime } from '@/utils/fuint'
 import 'element-ui/lib/theme-chalk/index.css'
 // 日志
@@ -58,6 +58,10 @@ const i18n = new VueI18n({
 Vue.use(ElementUI, {
   i18n: (key, value) => i18n.t(key, value)
 })
+// 全局弹窗行为：点击遮罩或按 Esc 不关闭对话框，只能通过关闭/取消按钮操作
+Dialog.props.closeOnClickModal.default = false
+Dialog.props.closeOnPressEscape.default = false
+
 
 Vue.config.productionTip = false
 

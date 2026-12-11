@@ -1,20 +1,13 @@
 <template>
   <div id="app" class="app-container">
-    <el-drawer
-        :withHeader="false"
-        :visible.sync="isOpen"
-        direction="ttb"
-        size="100%"
-        :show-close="false">
-      <div class="main">
-         <div class="nav">欢迎使用{{ systemName }}</div>
-         <div class="tool">
-           <div class="item" @click="target('/cashier')"><i class="el-icon-user"></i>进入收银</div>
-           <div class="item" @click="target('/setting')"><i class="el-icon-setting"></i>系统设置</div>
-           <div class="item logout" @click="logout"><i class="icon el-icon-switch-button"></i>退出</div>
-         </div>
+    <div class="main">
+      <div class="nav">欢迎使用{{ systemName }}</div>
+      <div class="tool">
+        <div class="item" @click="target('/cashier')"><i class="el-icon-user"></i>进入收银</div>
+        <div class="item" @click="target('/setting')"><i class="el-icon-setting"></i>系统设置</div>
+        <div class="item logout" @click="logout"><i class="icon el-icon-switch-button"></i>退出</div>
       </div>
-    </el-drawer>
+    </div>
   </div>
 </template>
 
@@ -28,7 +21,6 @@ export default {
     return {
       // 系统名称
       systemName: process.env.userConfig.SYSTEM_NAME,
-      isOpen: true,
     }
   },
   methods: {
@@ -57,6 +49,12 @@ export default {
 
 <style rel="stylesheet/scss" lang="scss" scoped>
    .main {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1000;
       background: #00acac;
       height: 100%;
       width: 100%;

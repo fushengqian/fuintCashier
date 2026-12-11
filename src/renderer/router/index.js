@@ -1,19 +1,17 @@
 import Router from 'vue-router'
-import Layout from '@/layout'
 // 引入路由表
 import asyncRouterMap from './constantRouterMap'
 
 export const constantRouterMap = [{
+  // 欢迎页作为独立全屏页，不套 Layout，避免带出顶部导航栏和左侧菜单
+  path: '/dashboard',
+  name: '总览',
+  component: () => import('@/views/home'),
+  hidden: true
+}, {
   path: '/',
-  component: Layout,
   redirect: '/dashboard',
-  name: '主页',
-  hidden: true,
-  children: [{
-    path: 'dashboard',
-    name: '总览',
-    component: () => import('@/views/home')
-  }]
+  hidden: true
 }, {
   path: '/login',
   component: () => import('@/views/login'),

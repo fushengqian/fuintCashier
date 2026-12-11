@@ -33,6 +33,12 @@
                         <span class="control-text">{{ orderInfo.remark ? orderInfo.remark : '暂无'}}</span>
                     </el-col>
                 </el-row>
+                <el-row class="row">
+                  <el-col :span="8">
+                    <span class="head">关联员工：</span>
+                    <span class="control-label">{{ orderInfo.staffInfo ? orderInfo.staffInfo.realName : '--' }}</span>
+                  </el-col>
+                </el-row>
             </div>
         </div>
         <div class="panel">
@@ -64,7 +70,16 @@
               </el-col>
               <el-col :span="8">
                 <span class="head">使用卡券：</span>
-                <span class="control-label">{{ orderInfo.couponInfo ? '￥' + orderInfo.couponInfo.amount + '（' + orderInfo.couponInfo.name + '）' : '--' }}</span>
+                <span v-if="orderInfo.couponInfoList && orderInfo.couponInfoList.length > 0" class="control-label">
+                  <span v-for="(coupon, idx) in orderInfo.couponInfoList" :key="idx">
+                    <span v-if="coupon.content == '2'">{{ (coupon.amount / 10).toFixed(2) }}折（{{ coupon.name }}）</span>
+                    <span v-else>￥{{ coupon.amount }}（{{ coupon.name }}）</span>
+                    <span v-if="idx < orderInfo.couponInfoList.length - 1">、</span>
+                  </span>
+                </span>
+                <span v-else-if="orderInfo.couponInfo && orderInfo.couponInfo.content == '2'" class="control-label">{{ (orderInfo.couponInfo.amount / 10).toFixed(2) + '折（' + orderInfo.couponInfo.name + '）' }}</span>
+                <span v-else-if="orderInfo.couponInfo" class="control-label">￥{{ orderInfo.couponInfo.amount }}（{{ orderInfo.couponInfo.name }}）</span>
+                <span v-else class="control-label">--</span>
               </el-col>
             </el-row>
             <el-row class="row">

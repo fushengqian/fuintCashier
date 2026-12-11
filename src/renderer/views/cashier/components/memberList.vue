@@ -43,7 +43,7 @@
           clearable
           placeholder="会员等级"
         >
-          <el-option v-for="grade in userGradeList" :key="grade.id+''" :label="grade.name" :value="grade.id+''"/>
+          <el-option v-for="grade in userGradeList" :key="grade.id" :label="grade.name" :value="grade.id"/>
         </el-select>
       </el-form-item>
       <el-form-item label="状态" prop="status">
@@ -90,9 +90,9 @@
           <span>{{ scope.row.gradeId ? getName(userGradeList, scope.row.gradeId) : '-' }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="余额" align="center" prop="balance">
+      <el-table-column label="余额" align="center" prop="balance" min-width="110">
         <template slot-scope="scope">
-          <div><span style="color:red;">￥{{ scope.row.balance ? scope.row.balance.toFixed(2) : '0.00' }}</span></div>
+          <div style="white-space: nowrap;"><span style="color:red;">￥{{ scope.row.balance ? scope.row.balance.toFixed(2) : '0.00' }}</span></div>
           <el-button
             class="main-button-mini"
             type="primary"
@@ -135,14 +135,14 @@
           ></el-switch>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="138" fixed='right'>
+      <el-table-column label="操作" align="center" width="180" fixed='right'>
         <template slot-scope="scope">
           <el-button
             size="mini"
             type="text"
             icon="el-icon-edit"
             class="main-text"
-            v-hasPermi="['member:add']"
+            v-hasPermi="['cashier:index']"
             @click="handleUpdate(scope.row)"
           >修改</el-button>
           <el-button
@@ -150,9 +150,17 @@
             type="text"
             icon="el-icon-delete"
             class="main-text"
-            v-hasPermi="['member:add']"
+            v-hasPermi="['cashier:index']"
             @click="handleDelete(scope.row)"
           >删除</el-button>
+          <el-button
+            size="mini"
+            type="text"
+            icon="el-icon-top"
+            class="main-text"
+            v-hasPermi="['cashier:index']"
+            @click="openUpgradeMember(scope.row)"
+          >升级</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -184,7 +192,7 @@
                   placeholder="会员等级"
                   style="width: 300px"
                 >
-                  <el-option v-for="grade in userGradeList" :key="grade.id+''" :label="grade.name" :value="grade.id+''"/>
+                  <el-option v-for="grade in userGradeList" :key="grade.id" :label="grade.name" :value="grade.id"/>
                 </el-select>
             </el-form-item>
           </el-col>
@@ -298,6 +306,9 @@
 
     <!-- 积分充值对话框 -->
     <pointRecharge :showDialog="openPoint" :userId="userId" @closeDialog="closeDialog" @close="closeDialog" append-to-body/>
+
+    <!-- 会员升级弹窗 -->
+    <upgradeMemberDialog :show-dialog="showUpgradeDialog" :userId="upgradeUserId" @confirm="handleUpgradeConfirm" @closeDialog="showUpgradeDialog = false"/>
   </div>
 </template>
 
@@ -305,10 +316,11 @@
 import { getMemberList, updateMemberStatus, getMemberInfo, saveMember, deleteMember } from "@/api/member";
 import balanceRecharge from "./balanceRecharge";
 import pointRecharge from "./pointRecharge";
+import upgradeMemberDialog from "./upgradeMemberDialog";
 import { Message } from "element-ui";
 export default {
   name: "MemberIndex",
-  components: { balanceRecharge, pointRecharge },
+  components: { balanceRecharge, pointRecharge, upgradeMemberDialog },
   data() {
     return {
       // 遮罩层
@@ -335,6 +347,10 @@ export default {
       openBalance: false,
       // 是否弹层积分
       openPoint: false,
+      // 是否弹层升级会员
+      showUpgradeDialog: false,
+      // 升级的会员ID
+      upgradeUserId: null,
       // 日期范围
       dateRange: [],
       // 默认排序
@@ -514,6 +530,22 @@ export default {
           type: "success"
         });
       }).catch(() => {});
+    },
+    // 打开会员升级弹窗
+    openUpgradeMember(row) {
+      this.upgradeUserId = row.id;
+      this.showUpgradeDialog = true;
+    },
+    // 确认会员升级
+    handleUpgradeConfirm(data) {
+      // 发出事件给父组件（收银台）处理结算流程
+      this.showUpgradeDialog = false;
+      this.$emit('upgrade-member', {
+        gradeId: data.gradeId,
+        payAmount: data.payAmount,
+        gradeName: data.gradeName,
+        userId: this.upgradeUserId
+      });
     }
   }
 };
@@ -550,7 +582,7 @@ export default {
     position: fixed;
     bottom: 10px;
     height: 50px;
-    min-width: 780px;
+    min-width: 800px;
     line-height: 50px;
     right: 160px;
     margin-top: 10px;
